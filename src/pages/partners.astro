@@ -1,8 +1,14 @@
 ---
-// Partners, rewritten 2026-11-22 per the website update brief: text-led hero (no NASA image), a short "what
-// support can make possible" paragraph, the partnership tool, needs and benefits, then the contact route with
-// the scientific-direction statement. The dated 2027 / 2040 campaign and the OceanObs’19 track record were
-// removed (the papers and synthesis are on /resources). Copy: [brief] unless marked [draft].
+// Partners (sponsorship), rewritten 2026-12-18 from "OceanObs29_Sponsorship_Website_Content.docx" supplied by
+// the project lead. Section order and wording follow the document [doc]. Edits by Claude, for review:
+//   - Oxford comma added in "Your partnership starts now" (house style).
+//   - The three Public recognition bullets are shown under Before / At / After labels, with that opening
+//     phrase moved into the label.
+//   - Final heading in sentence case, like the rest of the site.
+//   - Hero buttons, icons, and the meta description [draft].
+// Kept from the previous page: the "Scientific direction stays with the community" statement (the partnership
+// package benefits were worded to match it) and the "Our partners" list, which shows only once partners are
+// added to src/data/network.yaml. The partnership tool (PartnershipFinder) is no longer used on this page.
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 
@@ -10,7 +16,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import PageHeader from '~/components/site/PageHeader.astro';
 import SectionHead from '~/components/site/SectionHead.astro';
 import NetworkCard from '~/components/site/NetworkCard.astro';
-import PartnershipFinder from '~/components/site/PartnershipFinder.astro';
 
 import { partnershipContact } from '~/config/partnerships';
 
@@ -18,54 +23,235 @@ const metadata = {
   title: 'Partner with OceanObs’29',
   // [draft]
   description:
-    'Partner with OceanObs’29 to support participation, accessible materials, and better use of ocean data, and find a partnership fit for your organization.',
+    'Foundation and industry sponsors support the global planning process leading to OceanObs’29. See what sponsorship makes possible and how sponsors are recognized.',
 };
 
 const partners = await getCollection('network');
 
-const helpWith = [
-  'Support accessible materials, translation, and community outreach.',
-  'Make it easier for regional participants and early career ocean professionals to join discussions.',
-  'Contribute staff expertise, tools, or meeting support for a specific activity.',
+// [doc] Engage early in shaping the agenda
+const engage = [
+  {
+    icon: 'tabler:calendar-event',
+    title: 'Early agenda engagement',
+    text: 'Participate in strategic consultations during conference planning.',
+  },
+  {
+    icon: 'tabler:users-group',
+    title: 'Strategic advisory roundtables',
+    text: 'Join discussions with OceanObs’29 Program Committee and ECOP representatives at planning meetings and community town hall events.',
+  },
+  {
+    icon: 'tabler:bulb',
+    title: 'Input into conference themes',
+    text: 'Highlight your emerging technological, operational, policy, and end-user challenges.',
+  },
+  {
+    icon: 'tabler:messages',
+    title: 'Thematic dialogues',
+    text: 'Contribute to discussions on ocean health, security, blue economy, climate resilience, and AI.',
+  },
 ];
-const discuss = [
-  'A contribution suited to your organization’s expertise and goals.',
-  'How the supported activity and its reach could be reported.',
-  'Appropriate acknowledgment of your contribution.',
+
+// [doc] What sponsorship makes possible
+const possible = [
+  {
+    icon: 'tabler:target-arrow',
+    title: 'Priorities and conference agenda',
+    items: [
+      'Synthesis of priorities, gaps, and emerging opportunities.',
+      'Agenda defining Impact Pillars and Cross-Cutting Themes.',
+      'Conference sessions, workshops, and program recommendations.',
+    ],
+  },
+  {
+    icon: 'tabler:world',
+    title: 'Global engagement and participation',
+    items: [
+      'Cross-sector engagement among government, industry, philanthropy, and the ocean-observing community.',
+      'Consolidated recommendations from consultations and regional dialogues.',
+      'Broader participation from underrepresented regions and groups.',
+    ],
+  },
+  {
+    icon: 'tabler:school',
+    title: 'ECOP mentorship and leadership',
+    items: [
+      'Mentorship connecting early career ocean professionals (ECOPs) with established global leaders.',
+      'Professional development and networking opportunities.',
+      'Early-career participation in planning and programming.',
+    ],
+  },
+  {
+    icon: 'tabler:file-text',
+    title: 'Publications and communications',
+    items: [
+      'Synthesis reports, briefings, and program publications.',
+      'Professionally edited, designed, and translated materials.',
+      'Digital outreach and public updates on priorities and participation.',
+    ],
+  },
+];
+
+// [doc] Sponsor recognition and benefits
+const recognition = [
+  {
+    when: 'Before the conference',
+    text: 'Sponsors are recognized on the website and in promotional communications.',
+  },
+  { when: 'At the conference', text: 'Sponsors are featured in signage, programs, and presentations.' },
+  {
+    when: 'After the conference',
+    text: 'Sponsors are acknowledged in publications and communications sharing outcomes.',
+  },
+];
+const strategic = [
+  'Sponsors receive updates on planning progress and emerging priorities.',
+  'Sponsors are invited to relevant dialogues and networking events.',
+  'Sponsors receive priority consideration for exhibition opportunities, subject to sponsorship level and availability.',
 ];
 ---
 
 <Layout metadata={metadata}>
   <PageHeader
-    title="Partner with OceanObs’29"
-    intro="Help bring observing teams, researchers, and data users together to identify the measurements and services communities need. We welcome conversations about funding, technical expertise, and practical support for participation."
+    title="Shape the next decade of ocean observing"
+    intro="Foundation and industry sponsors support the global planning process leading to OceanObs’29, with opportunities to inform the agenda, enable meaningful outputs, and receive sustained recognition."
   >
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={partnershipContact.href} class="btn-site-accent">
         <Icon name="tabler:mail" class="size-4" aria-hidden="true" />
         {partnershipContact.label}
       </a>
-      <a href="#partner-fit-heading" class="btn-site-outline-light">
-        Explore partnership options
+      <a href="#possible" class="btn-site-outline-light">
+        What sponsorship makes possible
         <Icon name="tabler:arrow-down" class="size-4" aria-hidden="true" />
       </a>
     </div>
   </PageHeader>
 
-  <!-- What support can make possible [draft, from the topics already in the tool] -->
-  <section class="py-16 md:py-20" aria-labelledby="why">
+  <!-- Your partnership starts now [doc] -->
+  <section class="py-16 md:py-24" aria-labelledby="starts-now">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-12 lg:px-6">
-      <div class="lg:col-span-5">
-        <h2 id="why" class="scroll-mt-28 text-3xl font-bold tracking-tight text-heading md:text-4xl">
-          What support can make possible
-        </h2>
-      </div>
-      <p class="text-lg text-default lg:col-span-7">
-        Partner support can help more people take part in setting priorities for ocean observing. Topics for discussion
-        include accessible materials and translation, regional discussions that bring in more communities, and work that
-        shows where better ocean data could improve real decisions. The Coordination Team can talk through what fits
-        your organization.
+      <h2 id="starts-now" class="scroll-mt-28 text-3xl font-bold tracking-tight text-heading md:text-4xl lg:col-span-5">
+        Your partnership starts now
+      </h2>
+      <p class="font-heading text-xl leading-relaxed text-default md:text-2xl lg:col-span-7">
+        As a sponsor, you gain early opportunities to inform the OceanObs’29 agenda, support conference priorities,
+        global participation, and publications, and receive sustained recognition throughout the planning process and at
+        the conference. Your engagement and insights from the partnership can help inform your long-term strategy.
       </p>
+    </div>
+  </section>
+
+  <!-- Engage early in shaping the agenda [doc] -->
+  <section class="bg-mist py-16 md:py-24" aria-labelledby="engage">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <SectionHead
+        id="engage"
+        title="Engage early in shaping the agenda"
+        intro="Partners share valued perspectives to help inform conference priorities and themes."
+      />
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          engage.map(({ icon, title, text }) => (
+            <li class="rounded-[4px] border-t-4 border-primary bg-white p-6">
+              <Icon name={icon} class="h-8 w-8 text-primary" aria-hidden="true" />
+              <h3 class="mt-4 text-lg leading-snug font-bold text-heading">{title}</h3>
+              <p class="mt-2 text-default">{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- What sponsorship makes possible [doc] -->
+  <section class="py-16 md:py-24" aria-labelledby="possible">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <SectionHead
+        id="possible"
+        title="What sponsorship makes possible"
+        intro="Your support enables the important coordination of the global program, including agenda setting, ocean community engagement, ECOP leadership, and publications and communications."
+      />
+      <ul class="mt-10 grid gap-4 md:grid-cols-2">
+        {
+          possible.map(({ icon, title, items }) => (
+            <li class="rounded-[4px] bg-mist p-6 md:p-8">
+              <div class="flex items-center gap-4">
+                <span
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white"
+                  aria-hidden="true"
+                >
+                  <Icon name={icon} class="h-6 w-6" />
+                </span>
+                <h3 class="text-xl leading-snug font-bold text-heading">{title}</h3>
+              </div>
+              <ul class="mt-5 space-y-3">
+                {items.map((item) => (
+                  <li class="flex gap-3 text-default">
+                    <Icon name="tabler:check" class="mt-1 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sponsor recognition and benefits [doc] -->
+  <section class="bg-mist py-16 md:py-24" aria-labelledby="recognition">
+    <div class="mx-auto max-w-7xl px-4 lg:px-6">
+      <SectionHead
+        id="recognition"
+        title="Sponsor recognition and benefits"
+        intro="Sponsors receive visibility throughout the three-year planning period, recognition of support for planning and delivering OceanObs’29, and insight to inform your long-term strategy."
+      />
+
+      <div class="mt-10 rounded-[4px] bg-white p-6 md:p-8">
+        <h3 class="text-xl font-bold text-heading">Public recognition and communications</h3>
+        <ol class="mt-6 grid gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
+          {
+            recognition.map(({ when, text }, i) => (
+              <li
+                class:list={[
+                  'border-l-4 border-primary pl-4 md:border-l-0 md:pl-0',
+                  i > 0 && 'md:pl-6',
+                  i < 2 && 'md:pr-6',
+                ]}
+              >
+                <p class="font-heading text-lg font-bold text-link">{when}</p>
+                <p class="mt-2 text-default">{text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        <div class="rounded-[4px] bg-white p-6 md:p-8">
+          <h3 class="text-xl font-bold text-heading">Strategic and organizational benefits</h3>
+          <ul class="mt-5 space-y-3">
+            {
+              strategic.map((item) => (
+                <li class="flex gap-3 text-default">
+                  <Icon name="tabler:check" class="mt-1 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-[4px] border-l-4 border-primary bg-white p-6 md:p-8">
+          <Icon name="tabler:compass" class="h-8 w-8 text-primary" aria-hidden="true" />
+          <h3 class="mt-4 text-xl font-bold text-heading">Inform your long-term strategy</h3>
+          <p class="mt-3 text-default">
+            Engagement with the agenda-setting process, Program Committee, and Early Career Ocean Professionals (ECOP)
+            Committee provides early insight into emerging priorities, technology developments, and investment needs.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -86,62 +272,26 @@ const discuss = [
     )
   }
 
-  <PartnershipFinder />
-
-  <!-- Needs and benefits [brief] -->
-  <section class="pb-16 md:pb-20" aria-labelledby="needs">
-    <h2 id="needs" class="sr-only">Needs and benefits</h2>
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 lg:px-6">
-      <div class="border-t-4 border-primary pt-6">
-        <h3 class="text-2xl font-bold tracking-tight text-heading">What partners can help with</h3>
-        <ul class="mt-4 space-y-3">
-          {
-            helpWith.map((item) => (
-              <li class="flex gap-3 text-lg text-default">
-                <Icon name="tabler:point-filled" class="mt-1.5 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="border-t-4 border-primary pt-6">
-        <h3 class="text-2xl font-bold tracking-tight text-heading">What we can discuss</h3>
-        <ul class="mt-4 space-y-3">
-          {
-            discuss.map((item) => (
-              <li class="flex gap-3 text-lg text-default">
-                <Icon name="tabler:point-filled" class="mt-1.5 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-6 text-muted">The Coordination Team can confirm specifics as part of an inquiry.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scientific direction and contact [brief] -->
-  <section class="bg-mist py-16 md:py-20" aria-labelledby="contact-partnerships">
+  <!-- Become a sponsor [doc], with the scientific-direction statement kept from the previous page [brief] -->
+  <section class="py-16 md:py-24" aria-labelledby="contact-partnerships">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-12 lg:px-6">
       <div class="lg:col-span-7">
-        <h2 id="contact-partnerships" class="text-3xl font-bold tracking-tight text-heading md:text-4xl">
-          Start a partnership conversation
+        <h2 id="contact-partnerships" class="scroll-mt-28 text-3xl font-bold tracking-tight text-heading md:text-4xl">
+          Become a foundation or industry sponsor
         </h2>
         <p class="mt-4 text-lg text-default">
-          Tell the OceanObs’29 Coordination Team what you would like to support and what your organization could
-          contribute. We’ll discuss the scope, what the support could make possible, and how progress could be shared.
+          Contact the OceanObs’29 Coordination Team to discuss how your organization can contribute to the planning
+          process, support concrete outputs, and be recognized for its support.
         </p>
-        <div class="mt-6 flex flex-col items-start gap-2">
+        <div class="mt-8 flex flex-col items-start gap-3">
           <a href={partnershipContact.href} class="btn-site-primary">
             <Icon name="tabler:mail" class="size-4" aria-hidden="true" />
             {partnershipContact.label}
           </a>
-          <p class="text-sm text-muted">{partnershipContact.email}</p>
+          <p class="text-muted">Contact: {partnershipContact.email}</p>
         </div>
       </div>
-      <div class="self-start border-l-4 border-primary bg-white p-6 lg:col-span-5">
+      <div class="self-start border-l-4 border-primary bg-mist p-6 lg:col-span-5">
         <h3 id="integrity" class="scroll-mt-24 text-xl font-bold text-heading">
           Scientific direction stays with the community
         </h3>

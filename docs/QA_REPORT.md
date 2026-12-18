@@ -93,3 +93,14 @@ The tools were installed in a temporary folder outside the repo (Lighthouse 13.5
 - About: the Ocean Decade logo (approval of 15 Apr 2025) is shown in the UN Ocean Decade section; the
   series sentence is replaced by a paragraph on planning to 2040 and beyond.
 - axe: 0 violations on Home, Conference, and About at 1440px and 390px; no overflow; no skipped headings.
+
+## Partners page and committee updates (2026-12-18)
+
+- About: Eric Siegel's affiliation is now "VP Strategic Projects, Cuna del Mar"; May-Ann Lim's country is
+  Singapore. Both at the project lead's request.
+- Partners: rewritten from the project lead's sponsorship content document (sections: Your partnership
+  starts now, Engage early in shaping the agenda, What sponsorship makes possible, Sponsor recognition and
+  benefits, Become a foundation or industry sponsor). The partnership tool is no longer shown; the
+  "Scientific direction stays with the community" statement is kept. Claude's edits are listed at the top of
+  src/pages/partners.astro.
+- axe: 0 violations on Partners and About at 1440px and 390px; no overflow; no skipped headings.
