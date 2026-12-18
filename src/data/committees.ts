@@ -93,7 +93,8 @@ export const PROGRAM_COMMITTEE: Person[] = [
   },
   { name: 'Nathalie Hilmi', affiliation: 'Centre Scientifique de Monaco', country: 'Monaco' },
   { name: 'Pierre-Yves Le Traon', initials: 'PL', affiliation: 'Mercator Ocean International', country: 'France' },
-  { name: 'May-Ann Lim', affiliation: 'Access Partnership', country: 'Malaysia' },
+  // Country corrected to Singapore at the project lead's request (2026-12-18).
+  { name: 'May-Ann Lim', affiliation: 'Access Partnership', country: 'Singapore' },
   {
     name: 'Deanesh Ramsewak',
     affiliation: 'The University of Trinidad and Tobago',
@@ -105,7 +106,8 @@ export const PROGRAM_COMMITTEE: Person[] = [
     country: 'Indonesia',
   },
   { name: 'Pieter Romer', affiliation: 'Ocean Networks Canada, University of Victoria', country: 'Canada' },
-  { name: 'Eric Siegel', affiliation: 'Laridae Consulting' },
+  // Affiliation updated at the project lead's request (2026-12-18).
+  { name: 'Eric Siegel', affiliation: 'VP Strategic Projects, Cuna del Mar' },
   { name: 'Toste Tanhua', affiliation: 'GEOMAR Helmholtz Centre for Ocean Research Kiel', country: 'Germany' },
   { name: 'Janice Trotte-Duha', affiliation: 'National Institute for Ocean Research (INPO)', country: 'Brazil' },
   { name: 'Benjamin Van Mooy', initials: 'BV', affiliation: 'Woods Hole Oceanographic Institution', country: 'USA' },

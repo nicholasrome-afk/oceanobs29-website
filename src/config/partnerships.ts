@@ -1,14 +1,16 @@
 // Partnership tool and contact (Partners page). Updated 2026-11-22 per the website update brief:
 // the "Other organizations" profile, the dated 2027 / 2040 roadmap option and the community-paper option
 // were removed; organizations outside the three profiles use the general contact route.
-// Wording: earlier Partners session drafts, edited by Claude for review.
+// Wording: earlier Partners session drafts, edited by Claude for review. Since 2026-12-18 the Partners page
+// uses only partnershipContact (label and subject changed for the sponsorship content); the tool's lists
+// below are kept in case PartnershipFinder returns.
 import { ORG } from './org';
 
 const email = ORG.contacts[0].email;
-const subject = 'OceanObs’29 partnership conversation';
+const subject = 'OceanObs’29 sponsorship';
 
 export const partnershipContact = {
-  label: 'Start a partnership conversation',
+  label: 'Become a sponsor',
   email,
   href: `mailto:${email}?subject=${encodeURIComponent(subject)}`,
 };
