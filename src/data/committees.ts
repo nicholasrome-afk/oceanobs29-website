@@ -40,7 +40,8 @@ export const ADVISORY_COMMITTEE: Person[] = [
   {
     name: 'Lixin Wu',
     role: 'Co-Chair',
-    affiliation: 'Qingdao National Laboratory of Marine Science and Technology',
+    // Updated at the project lead's request (2026-12-19).
+    affiliation: 'Laoshan Laboratory',
     country: 'China',
   },
   {
