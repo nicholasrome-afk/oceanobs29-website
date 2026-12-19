@@ -106,8 +106,8 @@ export const PROGRAM_COMMITTEE: Person[] = [
     country: 'Indonesia',
   },
   { name: 'Pieter Romer', affiliation: 'Ocean Networks Canada, University of Victoria', country: 'Canada' },
-  // Affiliation updated at the project lead's request (2026-12-18).
-  { name: 'Eric Siegel', affiliation: 'VP Strategic Projects, Cuna del Mar' },
+  // Affiliation updated at the project lead's request (2026-12-18); job title left out like everyone else's.
+  { name: 'Eric Siegel', affiliation: 'Cuna del Mar' },
   { name: 'Toste Tanhua', affiliation: 'GEOMAR Helmholtz Centre for Ocean Research Kiel', country: 'Germany' },
   { name: 'Janice Trotte-Duha', affiliation: 'National Institute for Ocean Research (INPO)', country: 'Brazil' },
   { name: 'Benjamin Van Mooy', initials: 'BV', affiliation: 'Woods Hole Oceanographic Institution', country: 'USA' },
